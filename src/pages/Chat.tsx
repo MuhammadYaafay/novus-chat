@@ -298,20 +298,25 @@ const Chat = () => {
         formData.append('file', selectedFile);
         formData.append('type', selectedFile.type.startsWith('image/') ? 'image' : 'file');
 
-        const uploadResponse = await apiRequest('/api/upload', {
+        const uploadResponse = await fetch(`${import.meta.env.VITE_API_URL}/api/upload`, {
           method: 'POST',
           body: formData,
           headers: {
-            // Don't set Content-Type, let the browser set it with the boundary
+            'Authorization': `Bearer ${localStorage.getItem('chatapp-token')}`
           }
         });
 
-        if (!uploadResponse || !uploadResponse.fileUrl) {
+        if (!uploadResponse.ok) {
           throw new Error('Failed to upload file');
         }
 
+        const responseData = await uploadResponse.json();
+        if (!responseData.fileUrl) {
+          throw new Error('Invalid upload response');
+        }
+
         messageData = {
-          content: uploadResponse.fileUrl,
+          content: responseData.fileUrl,
           type: selectedFile.type.startsWith('image/') ? 'image' : 'file',
           fileName: selectedFile.name
         };
@@ -343,7 +348,7 @@ const Chat = () => {
       toast({
         variant: "destructive",
         title: "Failed to send message",
-        description: "Could not send your message. Please try again."
+        description: error instanceof Error ? error.message : "Could not send your message. Please try again."
       });
     }
   };
@@ -435,7 +440,7 @@ const Chat = () => {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50">
+    <div className="h-screen flex flex-col bg-background">
       <div className="flex h-full">
         {/* Mobile Menu Button */}
         <div className="md:hidden fixed top-4 left-4 z-50">
@@ -443,7 +448,7 @@ const Chat = () => {
             variant="outline"
             size="icon"
             onClick={toggleSidebar}
-            className="bg-white shadow-md"
+            className="bg-background shadow-md"
           >
             {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
@@ -464,7 +469,7 @@ const Chat = () => {
         />
 
         {/* Main Chat Area */}
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 flex flex-col bg-background">
           {selectedConversation ? (
             <>
               <ChatHeader 
@@ -474,7 +479,7 @@ const Chat = () => {
               />
 
               {/* Messages */}
-              <ScrollArea className="flex-1 p-4 bg-gray-50">
+              <ScrollArea className="flex-1 p-4 bg-background">
                 <div className="space-y-4">
                   {messages.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-12 text-center">
@@ -484,15 +489,17 @@ const Chat = () => {
                       <p className="text-gray-600">No messages yet. Start a conversation!</p>
                     </div>
                   ) : (
-                    messages.map((message) => (
-                      <MessageBubble 
-                        key={message.id}
-                        message={message}
-                        formatTime={formatTime}
-                      />
-                    ))
+                    <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-background">
+                      {messages.map((message) => (
+                        <MessageBubble 
+                          key={message.id}
+                          message={message}
+                          formatTime={formatTime}
+                        />
+                      ))}
+                      <div ref={messagesEndRef} />
+                    </div>
                   )}
-                  <div ref={messagesEndRef} />
                 </div>
               </ScrollArea>
 
@@ -548,14 +555,14 @@ const Chat = () => {
               </div>
             </>
           ) : (
-            <div className="flex-1 flex flex-col items-center justify-center p-6 text-center bg-gray-50">
-              <div className="rounded-full bg-indigo-100 p-4 mb-4">
-                <MessageCircle className="h-12 w-12 text-indigo-600" />
+            <div className="flex-1 flex flex-col items-center justify-center p-6 text-center bg-background">
+              <div className="rounded-full bg-muted p-4 mb-4">
+                <MessageCircle className="h-12 w-12 text-muted-foreground" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-2">
+              <h3 className="text-2xl font-bold text-foreground mb-2">
                 Select a conversation
               </h3>
-              <p className="text-gray-600 max-w-md">
+              <p className="text-muted-foreground max-w-md">
                 Choose a direct message or channel from the sidebar to start chatting
               </p>
             </div>

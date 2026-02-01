@@ -1,59 +1,56 @@
+# Novus Chat App
 
-# Real-Time Chat Application
-
-A full-stack chat application with real-time messaging, direct messages, group chats, and file sharing.
+A modern, real-time chat application built with React, TypeScript, and shadcn/ui components.
 
 ## Features
 
-- User Authentication (JWT-based)
-- Direct Messages (1-on-1 chat)
-- Group Chats / Channels
-- Real-time messaging using Socket.IO
-- Profile management (including profile picture)
-- File sending (images/docs) with download support
+- 🚀 Modern React with TypeScript
+- 🎨 Beautiful UI built with shadcn/ui components
+- 🌓 Light and dark mode support
+- 📱 Responsive design for all devices
+- ⚡ Fast and optimized with Vite
+- 🔄 Real-time messaging (coming soon)
+- 🔐 Secure authentication (coming soon)
 
 ## Tech Stack
 
 ### Frontend
-- React.js
-- Tailwind CSS
-- shadcn/ui components
-- Socket.IO client
+- ⚛️ React 18 with TypeScript
+- 🎨 Tailwind CSS for styling
+- ✨ shadcn/ui for accessible components
+- 🔄 TanStack Query for data fetching
+- 📅 date-fns for date formatting
+- 🎨 Lucide React for icons
+- 🌓 next-themes for theme management
 
-### Backend
-- Node.js
-- Express.js
-- MySQL
-- Socket.IO
-- JWT for authentication
-- Multer for file uploads
+### Development Tools
+- ⚡ Vite for fast development server and builds
+- 🔍 ESLint for code linting
+- 🛠️ TypeScript for type safety
+- 🎨 PostCSS for CSS processing
+- 🐰 Bun for package management (optional)
 
 ## Project Structure
 
 ```
 /
-├── frontend/          # React frontend code
-└── backend/           # Node.js & Express backend
-    ├── config/        # Database configuration
-    ├── controllers/   # Request handlers
-    ├── middleware/    # Custom middleware functions
-    ├── routes/        # API routes
-    └── uploads/       # File uploads directory
+├── public/            # Static assets
+├── src/               # Source code
+│   ├── components/    # Reusable UI components
+│   ├── contexts/      # React contexts
+│   ├── hooks/         # Custom React hooks
+│   ├── lib/           # Utility functions
+│   ├── pages/         # Page components
+│   └── utils/         # Helper utilities
+├── .eslintrc.js       # ESLint configuration
+├── tailwind.config.ts # Tailwind CSS configuration
+├── tsconfig.json      # TypeScript configuration
+└── vite.config.ts     # Vite configuration
 ```
 
-## Database Schema
+## Getting Started
 
-The application uses MySQL with the following schema:
-
-- **Users**: Store user information (id, username, email, password, avatar, status, etc.)
-- **Channels**: Store group chat information (id, name, description, is_private, etc.)
-- **Channel Members**: Many-to-many relationship between users and channels
-- **Messages**: Store messages for both direct and channel communication
-- **Message Attachments**: Store file attachments for messages
-
-## Setting Up Locally
-
-### Prerequisites
+1. **Clone the repository**
 
 - Node.js (v14 or higher)
 - MySQL (v8 or higher)
